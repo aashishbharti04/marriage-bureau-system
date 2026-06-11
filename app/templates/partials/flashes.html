@@ -1,0 +1,17 @@
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="flashes" role="status" aria-live="polite">
+      {% for category, message in messages %}
+        {% set cat = 'success' if category == 'message' else category %}
+        <div class="flash flash--{{ cat }}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            {% if cat == 'success' %}<path d="M20 6L9 17l-5-5"/>
+            {% elif cat == 'error' %}<circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/>
+            {% else %}<circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>{% endif %}
+          </svg>
+          <span>{{ message }}</span>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}

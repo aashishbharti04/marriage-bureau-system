@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "partials/field.html" import render %}
+{% block title %}Sign in — {{ APP_NAME }}{% endblock %}
+
+{% block content %}
+<div class="container auth">
+  <div class="auth__card card card--pad reveal">
+    <h1 class="auth__title">Welcome back</h1>
+    <p class="auth__title help" style="text-align:center;margin-bottom:1.5rem">Sign in to manage your bureau</p>
+    <form class="form" method="post" novalidate>
+      {{ form.hidden_tag() }}
+      {{ render(form.username, placeholder='your username', autocomplete='username') }}
+      {{ render(form.password, type='password', placeholder='••••••••', autocomplete='current-password') }}
+      <button class="btn btn--primary btn--block btn--lg" type="submit">Sign in</button>
+    </form>
+    <p class="auth__alt">New here? <a href="{{ url_for('auth.register') }}">Create an account</a></p>
+  </div>
+</div>
+{% endblock %}

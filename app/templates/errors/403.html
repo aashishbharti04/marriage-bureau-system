@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Forbidden — {{ APP_NAME }}{% endblock %}
+{% block content %}
+<section class="section"><div class="container"><div class="card state">
+  <div class="error-code">403</div>
+  <h2>Access forbidden</h2>
+  <p>You don't have permission to view this page.</p>
+  <div class="state__actions"><a class="btn btn--primary" href="{{ url_for('main.home') }}">Back to home</a></div>
+</div></div></section>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}{{ APP_NAME }} — Modern Matrimonial Management{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero__bg" aria-hidden="true"></div>
+  <div class="container hero__inner">
+    <div class="hero__copy reveal">
+      <span class="eyebrow">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.4C.5 8.3 2.2 5 5.4 5c2 0 3.3 1.1 4.1 2.3C10.3 6.1 11.6 5 13.6 5c3.2 0 4.9 3.3 3.4 6.6C19.5 16.4 12 21 12 21z"/></svg>
+        Trusted matchmaking, modernised
+      </span>
+      <h1>Find the perfect match with <span class="grad">{{ APP_NAME }}</span></h1>
+      <p class="lead">
+        Register grooms and brides, search by profession, caste or appearance, and
+        manage your entire bureau from one secure, beautiful dashboard.
+      </p>
+      <div class="hero__cta">
+        <a class="btn btn--primary btn--lg" href="{{ url_for('auth.register') }}">Create free account</a>
+        <a class="btn btn--ghost btn--lg" href="{{ url_for('auth.login') }}">Sign in</a>
+      </div>
+    </div>
+
+    <div class="hero__art" aria-hidden="true">
+      <div class="float-card"><span class="avatar">PN</span><div><strong>Priya Nair</strong><div class="candidate__meta"><span>Teacher · 26</span></div></div></div>
+      <div class="float-card"><span class="avatar">AM</span><div><strong>Arjun Mehta</strong><div class="candidate__meta"><span>Engineer · 29</span></div></div></div>
+      <div class="float-card"><span class="avatar">MI</span><div><strong>Meera Iyer</strong><div class="candidate__meta"><span>Engineer · 28</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="container">
+    <div class="page-head"><div><span class="eyebrow">Features</span><h1>Everything a bureau needs</h1></div></div>
+    <div class="grid grid--3">
+      {% set features = [
+        ('Candidate registry', 'Register grooms and brides with full profiles — name, caste, profession, appearance, age and contact.', 'M16 11a4 4 0 10-8 0 4 4 0 008 0zM4 21a8 8 0 0116 0'),
+        ('Smart search', 'Filter instantly by profession, appearance, caste or free text — the original use cases, supercharged.', 'M11 19a8 8 0 100-16 8 8 0 000 16zM21 21l-4.3-4.3'),
+        ('Live dashboard', 'See totals for grooms, brides and the whole bureau at a glance with animated insights.', 'M3 13h8V3H3zM13 21h8V11h-8zM13 3v6h8V3zM3 21h8v-6H3z'),
+        ('Secure by design', 'Hashed passwords, CSRF protection, parameterised queries and hardened headers out of the box.', 'M12 2l8 4v6c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6z'),
+        ('Light & dark mode', 'A premium interface that adapts to your system preference and remembers your choice.', 'M12 3a9 9 0 109 9 7 7 0 01-9-9z'),
+        ('JSON API', 'A documented REST API mirrors every feature for integrations and automation.', 'M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12')
+      ] %}
+      {% for title, body, icon in features %}
+      <article class="card card--pad card--hover feature reveal">
+        <div class="feature__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="{{ icon }}"/></svg></div>
+        <h3>{{ title }}</h3>
+        <p>{{ body }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="card card--pad reveal" style="text-align:center; background:var(--gradient); color:#fff; border:none">
+      <h2 style="font-size:clamp(1.6rem,4vw,2.4rem)">Ready to modernise your bureau?</h2>
+      <p style="opacity:.92; max-width:50ch; margin:.75rem auto 1.5rem">Join in seconds — no credit card, no setup. Open source and free for the community.</p>
+      <a class="btn btn--lg" style="background:#fff;color:var(--brand-strong)" href="{{ url_for('auth.register') }}">Get started for free</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% from "partials/field.html" import render %}
+{% block title %}Add candidate — {{ APP_NAME }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container" style="max-width:760px">
+    <div class="page-head"><div><span class="eyebrow">New entry</span><h1>Add a candidate</h1><p>Register a groom or bride into your bureau.</p></div></div>
+
+    <form class="card card--pad form reveal" method="post" novalidate>
+      {{ form.hidden_tag() }}
+      <div class="form__row">
+        {{ render(form.name, placeholder='e.g. Arjun Mehta', autocomplete='name') }}
+        {{ render(form.gender) }}
+      </div>
+      <div class="form__row">
+        {{ render(form.age, type='number', placeholder='e.g. 29') }}
+        {{ render(form.phone, type='tel', placeholder='+91 98200 11223', autocomplete='tel') }}
+      </div>
+      {{ render(form.address, placeholder='City, State', autocomplete='address-level2') }}
+      <div class="form__row">
+        {{ render(form.caste, placeholder='e.g. Brahmin') }}
+        {{ render(form.profession, placeholder='e.g. Software Engineer') }}
+      </div>
+      {{ render(form.appearance, placeholder='e.g. Tall, Fair') }}
+      <div style="display:flex;gap:.75rem;flex-wrap:wrap">
+        <button class="btn btn--primary btn--lg" type="submit">Save candidate</button>
+        <a class="btn btn--ghost btn--lg" href="{{ url_for('candidates.index') }}">Cancel</a>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

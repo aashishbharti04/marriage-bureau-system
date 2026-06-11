@@ -1,0 +1,10 @@
+# Normalise line endings: store text as LF in the repo.
+* text=auto eol=lf
+
+# Binary assets — never normalise.
+*.png binary
+*.jpg binary
+*.svg text eol=lf
+*.ico binary
+*.docx binary
+*.pptx binary

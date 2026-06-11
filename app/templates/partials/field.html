@@ -1,0 +1,13 @@
+{% macro render(field, type='text', placeholder='', autocomplete='') %}
+  <div class="field {{ 'field--invalid' if field.errors }}">
+    {{ field.label }}
+    {% if field.type == 'SelectField' %}
+      {{ field(class_='select') }}
+    {% else %}
+      {{ field(class_='input', type=type, placeholder=placeholder, autocomplete=autocomplete) }}
+    {% endif %}
+    {% for error in field.errors %}
+      <span class="field__error">{{ error }}</span>
+    {% endfor %}
+  </div>
+{% endmacro %}

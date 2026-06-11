@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Too many requests — {{ APP_NAME }}{% endblock %}
+{% block content %}
+<section class="section"><div class="container"><div class="card state">
+  <div class="error-code">429</div>
+  <h2>Slow down a little</h2>
+  <p>You've made too many requests in a short time. Please wait a moment and try again.</p>
+  <div class="state__actions"><a class="btn btn--primary" href="{{ url_for('main.home') }}">Back to home</a></div>
+</div></div></section>
+{% endblock %}

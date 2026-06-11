@@ -1,0 +1,1 @@
+"""Candidates blueprint package."""

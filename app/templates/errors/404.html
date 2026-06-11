@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Page not found — {{ APP_NAME }}{% endblock %}
+{% block content %}
+<section class="section"><div class="container"><div class="card state">
+  <div class="error-code">404</div>
+  <h2>Page not found</h2>
+  <p>The page you're looking for doesn't exist or has been moved.</p>
+  <div class="state__actions"><a class="btn btn--primary" href="{{ url_for('main.home') }}">Back to home</a></div>
+</div></div></section>
+{% endblock %}

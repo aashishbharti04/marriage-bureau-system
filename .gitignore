@@ -1,0 +1,55 @@
+# ── Python ──────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.Python
+
+# ── Virtual environments ────────────────────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+
+# ── Flask / app ─────────────────────────────────────────────────────────
+instance/
+*.db
+*.sqlite
+*.sqlite3
+.webassets-cache/
+
+# ── Secrets / env ───────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ── Testing & coverage ──────────────────────────────────────────────────
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.ruff_cache/
+
+# ── Logs ────────────────────────────────────────────────────────────────
+*.log
+server.log
+
+# ── Editors / OS / tooling ──────────────────────────────────────────────
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.claude/
+*.swp
+.DS_Store
+Thumbs.db
+
+# ── Office temp files ───────────────────────────────────────────────────
+~$*
+
+# ── Playwright ──────────────────────────────────────────────────────────
+test-results/
+playwright-report/

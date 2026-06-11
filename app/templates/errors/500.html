@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Server error — {{ APP_NAME }}{% endblock %}
+{% block content %}
+<section class="section"><div class="container"><div class="card state">
+  <div class="error-code">500</div>
+  <h2>Something went wrong</h2>
+  <p>An unexpected error occurred on our end. We've logged it — please try again shortly.</p>
+  <div class="state__actions"><a class="btn btn--primary" href="{{ url_for('main.home') }}">Back to home</a></div>
+</div></div></section>
+{% endblock %}
